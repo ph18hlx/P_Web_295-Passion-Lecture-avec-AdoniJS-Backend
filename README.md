@@ -1,690 +1,232 @@
-# \# 📚 Passion Lecture
+# Passion Lecture
 
-# 
+Application web de gestion et de consultation d’un catalogue de livres. Le projet est composé d’un frontend Vue.js et d’une API REST développée avec AdonisJS.
 
-# \## Présentation du projet
+## Fonctionnalités
 
-# 
+- Consulter le catalogue des livres.
+- Consulter les détails d’un livre et ses commentaires.
+- Consulter les auteurs et les livres associés.
+- Se connecter et accéder aux fonctionnalités réservées aux utilisateurs authentifiés.
+- Ajouter des livres à « Mes livres » et les retirer de cette liste.
+- Créer, modifier et supprimer ses propres livres.
+- Ajouter des commentaires et des notes sur les livres.
+- Modifier ou supprimer uniquement ses propres commentaires.
 
-# \*\*Passion Lecture\*\* est une application web qui permet aux utilisateurs de découvrir un catalogue de livres, de gérer leur bibliothèque personnelle et de partager leurs avis et appréciations sur leurs lectures.
+Les livres du catalogue sont consultables par tous. La création, la modification et la suppression de livres, la gestion de « Mes livres » et la publication de commentaires nécessitent une connexion.
 
-# 
+## Technologies
 
-# L'application est développée avec une architecture frontend/backend séparée :
+### Backend
+- AdonisJS
+- TypeScript
+- Lucid ORM
+- VineJS pour la validation des données
+- MariaDB
+- Docker Compose
 
-# 
+### Frontend
+- Vue.js
+- Vue Router
+- Axios
+- JavaScript
+- Vite
 
-# \- \*\*Frontend :\*\* Vue.js
+## Organisation du projet
 
-# \- \*\*Backend :\*\* AdonisJS
+Le dépôt contient deux projets indépendants :
 
-# \- \*\*Base de données :\*\* MariaDB
+```text
+Passion-Lecture/
+├── P_WEB_295-Passion-lecture-backend/
+│   ├── app/
+│   ├── config/
+│   ├── database/
+│   ├── start/
+│   └── package.json
+└── P_WEB_295-Passion-lecture-frontend/
+    ├── src/
+    │   ├── components/
+    │   ├── services/
+    │   ├── stores/
+    │   └── views/
+    └── package.json
+```
 
-# \- \*\*Communication :\*\* API REST au format JSON
+Les noms des dossiers peuvent varier selon la manière dont les archives ZIP ont été extraites. Il faut exécuter les commandes depuis le dossier qui contient effectivement le fichier `package.json`.
 
-# \- \*\*Authentification :\*\* Token Bearer
+## Prérequis
 
-# 
+- Node.js et npm
+- Docker Desktop (ou Docker Engine avec Docker Compose)
+- Un navigateur web
 
-# \## Fonctionnalités
+## Installation et démarrage
 
-# 
+Ouvrir deux terminaux : un pour le backend et un pour le frontend.
 
-# \### Gestion des livres
+### 1. Backend
 
-# \- Consulter le catalogue de livres.
+Se placer dans le dossier du backend, celui qui contient `package.json` :
 
-# \- Afficher les détails d'un livre.
+```bash
+cd P_WEB_295-Passion-lecture-backend
+npm install
+docker compose up -d
+node ace migration:fresh --seed
+npm run dev
+```
 
-# \- Ajouter un nouveau livre.
+L’API est disponible par défaut à l’adresse :
 
-# \- Modifier un livre existant.
+```text
+http://localhost:3333
+```
 
-# \- Supprimer un livre.
+**Important :** `node ace migration:fresh --seed` recrée les tables et exécute les seeders. Cette commande efface les données existantes de la base de données. À utiliser lors de la première installation ou lorsque l’on souhaite repartir d’une base réinitialisée.
 
-# \- Consulter les livres d'un auteur.
+Docker Desktop doit être démarré avant `docker compose up -d`.
 
-# 
+### 2. Frontend
 
-# \### Gestion de la bibliothèque personnelle
+Dans le deuxième terminal, se placer dans le dossier du frontend, celui qui contient `package.json` :
 
-# \- Ajouter un livre à « Mes livres ».
+```bash
+cd P_WEB_295-Passion-lecture-frontend
+npm install
+npm run dev
+```
 
-# \- Retirer un livre de « Mes livres ».
+Vite affiche l’adresse locale du frontend. Par défaut :
 
-# \- Consulter sa bibliothèque personnelle.
+```text
+http://localhost:5173
+```
 
-# \- Modifier ou supprimer uniquement les livres dont on est propriétaire.
+Le backend doit rester démarré pendant l’utilisation du frontend.
 
-# 
+### Attention à l’extraction des archives
 
-# \### Gestion des commentaires
+Si le terminal indique que `package.json` est introuvable, il est possible que l’archive ait créé un dossier supplémentaire. Entrer dans le dossier interne avant de lancer `npm install`.
 
-# \- Consulter les commentaires d'un livre.
+Par exemple :
 
-# \- Ajouter un commentaire.
+```bash
+cd "P_WEB_295-Passion-lecture-backend - Copie"
+```
 
-# \- Attribuer une note de 0 à 5.
+Faire la même vérification pour le frontend.
 
-# \- Modifier son propre commentaire.
+## Compte de démonstration
 
-# \- Supprimer son propre commentaire.
+Le seeder crée un compte de test :
 
-# 
+| Champ | Valeur |
+|---|---|
+| Email | `mona@passion-lecture.ch` |
+| Mot de passe | `password123` |
 
-# \### Authentification
+Ce compte est disponible après l’exécution de :
 
-# \- Se connecter avec une adresse email et un mot de passe.
+```bash
+node ace migration:fresh --seed
+```
 
-# \- Se déconnecter.
+Une route d’inscription existe côté API (`POST /api/v1/auth/signup`), mais le frontend ne contient pas de page d’inscription.
 
-# \- Conserver la session lors du rechargement de la page.
+## Configuration du frontend
 
-# \- Protéger les pages nécessitant une authentification.
+Le client Axios utilise par défaut l’URL suivante :
 
-# \- Utiliser un token Bearer pour sécuriser les requêtes API.
+```text
+http://localhost:3333/api/v1
+```
 
-# 
+Pour utiliser une autre adresse d’API, créer un fichier `.env` à la racine du frontend et définir :
 
-# \## Technologies utilisées
+```env
+VITE_API_URL=http://localhost:3333/api/v1
+```
 
-# 
+Le token d’authentification est ajouté automatiquement aux requêtes API. La session (token et informations de l’utilisateur) est conservée dans le `localStorage`. Si le serveur répond avec une erreur `401` pour une session active, le frontend efface la session et redirige vers la page de connexion.
 
-# | Technologie | Utilisation |
+## API REST
 
-# |---|---|
+Toutes les routes de l’API sont préfixées par `/api/v1`.
 
-# | Vue.js | Interface utilisateur |
+### Authentification
 
-# | Vue Router | Navigation entre les pages |
+| Méthode | Route | Description |
+|---|---|---|
+| `POST` | `/api/v1/auth/login` | Connecter un utilisateur |
+| `POST` | `/api/v1/auth/signup` | Créer un compte via l’API |
 
-# | Axios | Communication avec l'API |
+### Livres
 
-# | AdonisJS | Backend et API REST |
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/api/v1/books` | Lister les livres |
+| `GET` | `/api/v1/books/:id` | Consulter un livre |
+| `POST` | `/api/v1/books` | Créer un livre (authentification requise) |
+| `PUT` / `PATCH` | `/api/v1/books/:id` | Modifier un livre (authentification et propriété requises) |
+| `DELETE` | `/api/v1/books/:id` | Supprimer un livre (authentification et propriété requises) |
 
-# | TypeScript | Développement du backend |
+La liste des livres peut être filtrée par auteur avec le paramètre `author_id` lorsqu’il est fourni.
 
-# | MariaDB | Base de données relationnelle |
+### Mes livres
 
-# | Lucid ORM | Gestion des modèles et relations |
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/api/v1/my-books` | Consulter les livres de l’utilisateur connecté |
+| `POST` | `/api/v1/my-books` | Ajouter un livre à « Mes livres » |
+| `DELETE` | `/api/v1/my-books/:book_id` | Retirer un livre de « Mes livres » |
 
-# | VineJS | Validation des données |
+Ces routes nécessitent une authentification.
 
-# | Docker | Démarrage de la base de données |
+### Auteurs
 
-# 
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/api/v1/authors` | Lister les auteurs |
+| `GET` | `/api/v1/authors/:id` | Consulter un auteur |
+| `GET` | `/api/v1/authors/:author_id/books` | Lister les livres d’un auteur |
 
-# \## Architecture du projet
+### Commentaires
 
-# 
+Les commentaires sont imbriqués sous les livres.
 
-# Le projet est séparé en deux applications indépendantes :
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/api/v1/books/:book_id/comments` | Lister les commentaires d’un livre |
+| `POST` | `/api/v1/books/:book_id/comments` | Ajouter un commentaire (authentification requise) |
+| `GET` | `/api/v1/books/:book_id/comments/:id` | Consulter un commentaire |
+| `PUT` / `PATCH` | `/api/v1/books/:book_id/comments/:id` | Modifier son commentaire |
+| `DELETE` | `/api/v1/books/:book_id/comments/:id` | Supprimer son commentaire |
 
-# 
+Seul l’auteur d’un commentaire peut le modifier ou le supprimer. Une tentative d’accès à un commentaire à travers un livre auquel il n’appartient pas renvoie une erreur `404`; une tentative de modification ou suppression par un autre utilisateur est refusée (`403`).
 
-# ```text
+## Relations et règles de gestion
 
-# P\_WEB\_295-Passion-lecture/
+- Un livre est associé à un auteur.
+- Un livre créé par un utilisateur est automatiquement ajouté à ses « Mes livres ».
+- Un livre ne peut être modifié que par l’utilisateur qui le possède dans « Mes livres ».
+- Un commentaire est associé à un livre et à l’utilisateur qui l’a publié.
+- Les notes peuvent aller de 0 à 5. La valeur 0 correspond notamment à « Pas terminé » dans le formulaire.
+- Les commentaires peuvent contenir un texte plus long que la limite initiale de 255 caractères.
 
-# │
+## Validation et gestion des erreurs
 
-# ├── P\_WEB\_295-Passion-lecture-backend/
+Les données envoyées à l’API sont validées côté serveur. Le frontend affiche les erreurs de validation retournées par l’API et utilise des messages lisibles pour les erreurs courantes (notamment `401`, `403` et `422`).
 
-# │   ├── app/
+## Remarques connues
 
-# │   │   ├── controllers/
+- Le frontend ne propose pas de page d’inscription, même si la route d’inscription est disponible côté API.
+- Le projet frontend contient encore des éléments liés à `json-server` et `db.json`, qui ne sont plus utilisés par le fonctionnement connecté à l’API.
+- La commande `npm run typecheck` a signalé dans l’historique du projet deux erreurs préexistantes : des paramètres inutilisés dans des contrôleurs vides et l’option `allowPublicKeyRetrieval` dans `config/database.ts`. Elles ne correspondent pas à une fonctionnalité de l’application.
 
-# │   │   ├── models/
+## Pistes d’amélioration
 
-# │   │   └── validators/
-
-# │   │
-
-# │   ├── database/
-
-# │   │   ├── factories/
-
-# │   │   ├── migrations/
-
-# │   │   └── seeders/
-
-# │   │
-
-# │   ├── config/
-
-# │   ├── start/
-
-# │   │   └── routes.ts
-
-# │   ├── docker-compose.yml
-
-# │   ├── package.json
-
-# │   └── ...
-
-# │
-
-# └── P\_WEB\_295-Passion-lecture-frontend/
-
-# &#x20;   ├── src/
-
-# &#x20;   │   ├── components/
-
-# &#x20;   │   ├── router/
-
-# &#x20;   │   ├── services/
-
-# &#x20;   │   ├── stores/
-
-# &#x20;   │   └── views/
-
-# &#x20;   │
-
-# &#x20;   ├── package.json
-
-# &#x20;   └── ...
-
-# ```
-
-# 
-
-# \## Installation
-
-# 
-
-# \### Prérequis
-
-# 
-
-# Avant de commencer, il faut installer :
-
-# 
-
-# \- Node.js et npm
-
-# \- Docker Desktop
-
-# \- Git (facultatif)
-
-# 
-
-# \### 1. Installation du backend
-
-# 
-
-# Ouvrir un terminal dans le dossier du backend, c'est-à-dire celui qui contient le fichier `package.json`.
-
-# 
-
-# Installer les dépendances :
-
-# 
-
-# ```bash
-
-# npm install
-
-# ```
-
-# 
-
-# Démarrer la base de données avec Docker :
-
-# 
-
-# ```bash
-
-# docker compose up -d
-
-# ```
-
-# 
-
-# Exécuter les migrations et les seeders :
-
-# 
-
-# ```bash
-
-# node ace migration:fresh --seed
-
-# ```
-
-# 
-
-# Cette commande crée les tables de la base de données et insère les données de test.
-
-# 
-
-# \*\*Attention :\*\* `migration:fresh` supprime les tables existantes avant de les recréer. Les données ajoutées manuellement seront donc perdues.
-
-# 
-
-# Démarrer le serveur backend :
-
-# 
-
-# ```bash
-
-# npm run dev
-
-# ```
-
-# 
-
-# L'API est accessible à l'adresse :
-
-# 
-
-# ```text
-
-# http://localhost:3333/api/v1
-
-# ```
-
-# 
-
-# \### 2. Installation du frontend
-
-# 
-
-# Ouvrir un deuxième terminal dans le dossier du frontend, celui qui contient son propre fichier `package.json`.
-
-# 
-
-# Installer les dépendances :
-
-# 
-
-# ```bash
-
-# npm install
-
-# ```
-
-# 
-
-# Démarrer le serveur frontend :
-
-# 
-
-# ```bash
-
-# npm run dev
-
-# ```
-
-# 
-
-# L'application est accessible à l'adresse :
-
-# 
-
-# ```text
-
-# http://localhost:5173
-
-# ```
-
-# 
-
-# Le backend et le frontend doivent fonctionner simultanément pour que l'application puisse communiquer avec la base de données.
-
-# 
-
-# \## Compte de test
-
-# 
-
-# Un compte de démonstration est automatiquement créé par le seeder.
-
-# 
-
-# | Champ | Valeur |
-
-# |---|---|
-
-# | Email | mona@passion-lecture.ch |
-
-# | Mot de passe | password123 |
-
-# 
-
-# Ce compte est disponible après avoir exécuté :
-
-# 
-
-# ```bash
-
-# node ace migration:fresh --seed
-
-# ```
-
-# 
-
-# \## API REST
-
-# 
-
-# Toutes les routes de l'API sont regroupées sous le préfixe :
-
-# 
-
-# ```text
-
-# /api/v1
-
-# ```
-
-# 
-
-# \### Authentification
-
-# 
-
-# | Méthode | Route | Description |
-
-# |---|---|---|
-
-# | POST | `/auth/signup` | Créer un compte |
-
-# | POST | `/auth/login` | Se connecter |
-
-# | GET | `/account/profile` | Consulter son profil |
-
-# | POST | `/account/logout` | Se déconnecter |
-
-# 
-
-# Les routes du groupe `/account` nécessitent une authentification.
-
-# 
-
-# \### Livres
-
-# 
-
-# | Méthode | Route | Description |
-
-# |---|---|---|
-
-# | GET | `/books` | Récupérer tous les livres |
-
-# | GET | `/books/:id` | Récupérer un livre |
-
-# | POST | `/books` | Ajouter un livre |
-
-# | PUT/PATCH | `/books/:id` | Modifier un livre |
-
-# | DELETE | `/books/:id` | Supprimer un livre |
-
-# 
-
-# La consultation des livres est publique. Les opérations de création, modification et suppression nécessitent une authentification.
-
-# 
-
-# \### Mes livres
-
-# 
-
-# | Méthode | Route | Description |
-
-# |---|---|---|
-
-# | POST | `/books/:id/my-books` | Ajouter un livre à sa bibliothèque |
-
-# | DELETE | `/books/:id/my-books` | Retirer un livre de sa bibliothèque |
-
-# 
-
-# Ces deux routes nécessitent une authentification.
-
-# 
-
-# \### Auteurs
-
-# 
-
-# | Méthode | Route | Description |
-
-# |---|---|---|
-
-# | GET | `/authors` | Récupérer tous les auteurs |
-
-# | GET | `/authors/:id` | Récupérer un auteur |
-
-# | GET | `/authors/:author\_id/books` | Récupérer les livres d'un auteur |
-
-# 
-
-# \### Commentaires (routes imbriquées)
-
-# 
-
-# Les commentaires sont directement liés à un livre.
-
-# 
-
-# | Méthode | Route | Description |
-
-# |---|---|---|
-
-# | GET | `/books/:book\_id/comments` | Récupérer les commentaires d'un livre |
-
-# | POST | `/books/:book\_id/comments` | Ajouter un commentaire |
-
-# | GET | `/books/:book\_id/comments/:id` | Récupérer un commentaire |
-
-# | PUT/PATCH | `/books/:book\_id/comments/:id` | Modifier un commentaire |
-
-# | DELETE | `/books/:book\_id/comments/:id` | Supprimer un commentaire |
-
-# 
-
-# La création, la modification et la suppression des commentaires nécessitent une authentification.
-
-# 
-
-# \## Routes imbriquées
-
-# 
-
-# Le backend utilise les ressources imbriquées d'AdonisJS avec `router.resource()`.
-
-# 
-
-# Exemples :
-
-# 
-
-# ```typescript
-
-# router.resource('books.comments', controllers.Comments)
-
-# router.resource('authors.books', controllers.Books).only(\['index'])
-
-# ```
-
-# 
-
-# Cela permet de représenter les relations entre les ressources :
-
-# 
-
-# \- Un livre possède plusieurs commentaires.
-
-# \- Un auteur peut posséder plusieurs livres.
-
-# 
-
-# Les URLs reflètent directement ces relations :
-
-# 
-
-# ```text
-
-# /books/:book\_id/comments
-
-# /authors/:author\_id/books
-
-# ```
-
-# 
-
-# \## Base de données et relations
-
-# 
-
-# Les principales relations entre les tables sont :
-
-# 
-
-# \- Un auteur peut avoir plusieurs livres.
-
-# \- Un livre appartient à un auteur.
-
-# \- Un utilisateur peut posséder plusieurs livres dans « Mes livres ».
-
-# \- Un livre peut avoir plusieurs commentaires.
-
-# \- Un commentaire appartient à un livre.
-
-# \- Un utilisateur peut écrire plusieurs commentaires.
-
-# 
-
-# Les clés étrangères permettent de garantir la cohérence des relations entre les différentes tables.
-
-# 
-
-# \## Sécurité et gestion des droits
-
-# 
-
-# L'application utilise une authentification par token Bearer.
-
-# 
-
-# Lorsqu'un utilisateur se connecte :
-
-# 
-
-# 1\. Le frontend envoie son email et son mot de passe.
-
-# 2\. Le backend vérifie les informations.
-
-# 3\. Le backend retourne un token d'authentification.
-
-# 4\. Le frontend conserve le token dans le localStorage.
-
-# 5\. Axios ajoute automatiquement le token aux requêtes protégées.
-
-# 
-
-# Plusieurs règles de sécurité sont appliquées :
-
-# 
-
-# \- Seuls les utilisateurs connectés peuvent ajouter des livres.
-
-# \- Un utilisateur ne peut modifier ou supprimer que ses propres livres.
-
-# \- Un utilisateur ne peut modifier ou supprimer que ses propres commentaires.
-
-# \- Un livre appartenant déjà à un autre utilisateur ne peut pas être ajouté à sa bibliothèque.
-
-# \- Les informations sensibles des utilisateurs, notamment leur adresse email, ne sont pas exposées dans les relations retournées par l'API.
-
-# 
-
-# \## Configuration de l'API
-
-# 
-
-# L'adresse du backend peut être modifiée dans le frontend grâce à la variable d'environnement `VITE\_API\_URL`.
-
-# 
-
-# Par défaut, le client API utilise :
-
-# 
-
-# ```javascript
-
-# import.meta.env.VITE\_API\_URL || 'http://localhost:3333/api/v1'
-
-# ```
-
-# 
-
-# Pour utiliser une autre adresse, créer un fichier `.env` dans le frontend :
-
-# 
-
-# ```env
-
-# VITE\_API\_URL=http://localhost:3333/api/v1
-
-# ```
-
-# 
-
-# \## Validation des données
-
-# 
-
-# Les données envoyées au backend sont contrôlées avant leur enregistrement grâce à VineJS.
-
-# 
-
-# Exemples de validations :
-
-# 
-
-# \- Le titre d'un livre doit contenir au minimum deux caractères.
-
-# \- Le nombre de pages doit être supérieur ou égal à 1.
-
-# \- Les URLs des images et des PDF doivent être valides.
-
-# \- La note d'un commentaire doit être comprise entre 0 et 5.
-
-# \- Le commentaire peut contenir jusqu'à 2000 caractères.
-
-# 
-
-# Les erreurs de validation sont retournées au frontend afin d'être affichées à l'utilisateur.
-
-# 
-
-# \## Évolutions possibles
-
-# 
-
-# Plusieurs améliorations peuvent être envisagées :
-
-# 
-
-# \- Ajouter une page d'inscription dans le frontend.
-
-# \- Compléter la gestion des auteurs (création, modification et suppression).
-
-# \- Ajouter un système de recherche et de filtrage des livres.
-
-# \- Ajouter une pagination au catalogue.
-
-# \- Permettre de modifier et supprimer ses propres commentaires directement depuis l'interface.
-
-# 
-
-# \## Auteur
-
-# 
-
-# Projet réalisé dans le cadre du module \*\*P\_WEB\_295 – Passion Lecture\*\*.
-
-# 
-
-
-
+- Ajouter une page d’inscription dans le frontend.
+- Supprimer les fichiers et dépendances `json-server` devenus inutiles.
+- Compléter les fonctionnalités de gestion des auteurs si un CRUD complet est nécessaire.
+- Ajouter des tests automatisés pour les routes, les validations et les règles de propriété.
