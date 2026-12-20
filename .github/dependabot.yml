@@ -1,0 +1,17 @@
+# Dependabot : ouvre automatiquement une pull request quand une dépendance
+# npm ou une GitHub Action a une nouvelle version (et donc souvent un correctif).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      adonisjs:
+        patterns: ['@adonisjs/*']
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
