@@ -72,6 +72,7 @@ Se placer dans le dossier du backend, celui qui contient `package.json` :
 ```bash
 cd P_WEB_295-Passion-lecture-backend
 npm install
+cp .env.example .env      # puis remplir APP_KEY, DB_PASSWORD et DB_ROOT_PASSWORD
 docker compose up -d
 node ace migration:fresh --seed
 npm run dev
@@ -217,6 +218,25 @@ Seul l’auteur d’un commentaire peut le modifier ou le supprimer. Une tentati
 ## Validation et gestion des erreurs
 
 Les données envoyées à l’API sont validées côté serveur. Le frontend affiche les erreurs de validation retournées par l’API et utilise des messages lisibles pour les erreurs courantes (notamment `401`, `403` et `422`).
+
+## Sécurité : pipeline CI/CD
+
+![Security](https://github.com/ph18hlx/P_Web_295-Passion-Lecture-avec-AdoniJS-Backend/actions/workflows/security.yml/badge.svg)
+![CodeQL](https://github.com/ph18hlx/P_Web_295-Passion-Lecture-avec-AdoniJS-Backend/actions/workflows/codeql.yml/badge.svg)
+
+À chaque push ou pull request sur `main`, chaque lundi, et à la demande (onglet Actions > Run workflow), GitHub Actions lance :
+
+| Contrôle | Outil | Fichier | Bloque si |
+|---|---|---|---|
+| Secrets dans tout l'historique git | Gitleaks | `.github/workflows/security.yml` | un secret est trouvé |
+| Analyse statique du code (SAST) | Semgrep (`p/default`, `p/typescript`, `p/nodejs`, `p/secrets`) | `.github/workflows/security.yml` | une règle de gravité ERROR |
+| Dépendances vulnérables | `npm audit` + Trivy | `.github/workflows/security.yml` | une faille HIGH ou CRITICAL corrigeable |
+| SAST approfondi (flux de données) | CodeQL `security-extended` | `.github/workflows/codeql.yml` | (alertes dans Security > Code scanning) |
+| Mises à jour des dépendances | Dependabot | `.github/dependabot.yml` | (ouvre des pull requests) |
+
+Les résultats sont visibles dans l'onglet **Security > Code scanning**. Les faux positifs sont fermés dans GitHub avec leur justification (voir le rapport du projet).
+
+Pour que le pipeline bloque vraiment une fusion : Settings > Branches > règle sur `main` > « Require status checks to pass » et cocher les jobs du workflow Security et CodeQL.
 
 ## Remarques connues
 

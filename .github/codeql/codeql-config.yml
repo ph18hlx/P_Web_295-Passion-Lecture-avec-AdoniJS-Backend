@@ -1,0 +1,13 @@
+# Configuration CodeQL
+name: Passion Lecture CodeQL config
+
+# Dossiers générés ou installés : pas du code écrit par nous
+paths-ignore:
+  - node_modules
+  - build
+  - .adonisjs
+
+# Faux positifs : on ne les cache PAS ici (une exclusion de règle ou de dossier
+# masquerait aussi les vraies failles futures). Chaque faux positif est fermé
+# dans GitHub (Security > Code scanning > Dismiss alert > "False positive")
+# avec sa justification, et documenté dans le rapport.
