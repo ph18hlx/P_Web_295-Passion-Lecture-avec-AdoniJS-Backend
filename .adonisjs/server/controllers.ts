@@ -10,4 +10,6 @@ export const controllers = {
   Comments: () => import('#controllers/comments_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
+  Categories: () => import('#controllers/categories_controller'),
+  Users: () => import('#controllers/users_controller'),
 }

@@ -63,5 +63,12 @@ router
     router.resource('authors', controllers.Authors).only(['index', 'show'])
     // Routes imbriquées : livres d'un auteur (/authors/:author_id/books)
     router.resource('authors.books', controllers.Books).only(['index'])
+
+    // Utilisateurs : profils publics réservés aux membres connectés
+    // (la création d'un compte se fait avec /auth/signup)
+    router
+      .resource('users', controllers.Users)
+      .only(['index', 'show', 'destroy'])
+      .use('*', middleware.auth())
   })
   .prefix('/api/v1')
