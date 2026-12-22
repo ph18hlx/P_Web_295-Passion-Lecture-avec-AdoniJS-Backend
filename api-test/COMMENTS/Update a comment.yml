@@ -1,0 +1,31 @@
+info:
+  name: 'Update a comment'
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: '{{baseURL}}/api/v1/books/:book_id/comments/:id'
+  params:
+    - name: book_id
+      value: '1'
+      type: path
+    - name: id
+      value: '61'
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "rating": 4,
+        "content": "Finalement un peu long."
+      }
+  auth:
+    type: bearer
+    token: '{{token}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

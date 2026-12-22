@@ -1,0 +1,28 @@
+info:
+  name: 'Add a new comment - invalid rating - 422'
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: '{{baseURL}}/api/v1/books/:book_id/comments'
+  params:
+    - name: book_id
+      value: '1'
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "rating": 2.5,
+        "content": "Bof"
+      }
+  auth:
+    type: bearer
+    token: '{{token}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

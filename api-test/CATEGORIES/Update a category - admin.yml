@@ -1,0 +1,27 @@
+info:
+  name: 'Update a category - admin'
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: '{{baseURL}}/api/v1/categories/:id'
+  params:
+    - name: id
+      value: '5'
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Poésie classique"
+      }
+  auth:
+    type: bearer
+    token: '{{tokenAdmin}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

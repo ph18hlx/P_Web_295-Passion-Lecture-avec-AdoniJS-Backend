@@ -1,0 +1,23 @@
+info:
+  name: 'Add a new category - user - 403'
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: '{{baseURL}}/api/v1/categories'
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Poésie"
+      }
+  auth:
+    type: bearer
+    token: '{{token}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

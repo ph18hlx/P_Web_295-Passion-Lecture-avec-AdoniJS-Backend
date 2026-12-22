@@ -1,0 +1,24 @@
+info:
+  name: 'Delete a comment - admin'
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: '{{baseURL}}/api/v1/books/:book_id/comments/:id'
+  params:
+    - name: book_id
+      value: '1'
+      type: path
+    - name: id
+      value: '61'
+      type: path
+  auth:
+    type: bearer
+    token: '{{tokenAdmin}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

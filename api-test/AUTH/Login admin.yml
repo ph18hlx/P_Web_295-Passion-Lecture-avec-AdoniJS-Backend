@@ -1,0 +1,22 @@
+info:
+  name: 'Login admin'
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: '{{baseURL}}/api/v1/auth/login'
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@passion-lecture.ch",
+        "password": "admin12345"
+      }
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

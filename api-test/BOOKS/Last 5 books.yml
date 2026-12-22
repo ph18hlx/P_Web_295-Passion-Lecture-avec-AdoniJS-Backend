@@ -1,0 +1,25 @@
+info:
+  name: 'Last 5 books'
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: '{{baseURL}}/api/v1/books?sort=created_at&order=desc&limit=5'
+  params:
+    - name: sort
+      value: 'created_at'
+      type: query
+    - name: order
+      value: 'desc'
+      type: query
+    - name: limit
+      value: '5'
+      type: query
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

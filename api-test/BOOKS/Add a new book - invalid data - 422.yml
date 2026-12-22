@@ -1,0 +1,32 @@
+info:
+  name: 'Add a new book - invalid data - 422'
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: '{{baseURL}}/api/v1/books'
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Le Petit Prince",
+        "categoryId": 1,
+        "numberOfPage": 12.5,
+        "editor": "Gallimard",
+        "year": 3000,
+        "description": "Un aviateur rencontre un petit prince venu d'une autre planète.",
+        "urlImage": "https://picsum.photos/seed/prince/300/450",
+        "urlPdf": "javascript:alert(1)",
+        "authorFirstname": "Antoine",
+        "authorLastname": "de Saint-Exupéry"
+      }
+  auth:
+    type: bearer
+    token: '{{token}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

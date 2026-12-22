@@ -1,0 +1,19 @@
+info:
+  name: 'Books of a user'
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: '{{baseURL}}/api/v1/books?userId=2'
+  params:
+    - name: userId
+      value: '2'
+      type: query
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

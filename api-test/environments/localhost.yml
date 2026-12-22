@@ -1,0 +1,10 @@
+name: localhost
+variables:
+  - name: baseURL
+    value: http://localhost:3333
+  - name: token
+    value: ''
+  - name: token2
+    value: ''
+  - name: tokenAdmin
+    value: ''
