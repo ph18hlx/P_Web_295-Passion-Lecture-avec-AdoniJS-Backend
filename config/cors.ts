@@ -2,48 +2,35 @@ import app from '@adonisjs/core/services/app'
 import { defineConfig } from '@adonisjs/cors'
 
 /**
- * Configuration options to tweak the CORS policy. The following
- * options are documented on the official documentation website.
+ * Règles CORS : quelles applications web (origines) peuvent appeler l'API depuis un navigateur.
+ * Bruno et Postman ne sont pas concernés car ils ne passent pas par un navigateur.
  *
  * https://docs.adonisjs.com/guides/security/cors
  */
 const corsConfig = defineConfig({
-  /**
-   * Enable or disable CORS handling globally.
-   */
+  // Active ou désactive la gestion du CORS
   enabled: true,
 
-  /**
-   * In development, allow every origin to simplify local front/backend setup.
-   * In production, keep an explicit allowlist (empty by default, so no
-   * cross-origin browser access is allowed until configured).
-   */
+  // En développement : toutes les origines sont autorisées (le frontend Vite tourne sur
+  // http://localhost:5173, un autre port que l'API)
+  // En production : aucune origine n'est autorisée tant qu'on n'a pas ajouté l'adresse
+  // du frontend dans la liste, par exemple ['https://passion-lecture.ch']
   origin: app.inDev ? true : [],
 
-  /**
-   * HTTP methods accepted for cross-origin requests.
-   */
+  // Verbes HTTP autorisés
   methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'],
 
-  /**
-   * Reflect request headers by default. Use a string array to restrict
-   * allowed headers.
-   */
+  // Autorise les en-têtes envoyés par le client (dont Authorization pour le token)
   headers: true,
 
-  /**
-   * Response headers exposed to the browser.
-   */
+  // En-têtes de la réponse accessibles par le navigateur
   exposeHeaders: [],
 
-  /**
-   * Allow cookies/authorization headers on cross-origin requests.
-   */
+  // Autorise l'envoi des cookies et de l'en-tête Authorization
   credentials: true,
 
-  /**
-   * Cache CORS preflight response for N seconds.
-   */
+  // Durée (en secondes) pendant laquelle le navigateur garde en cache la réponse
+  // à la requête de vérification (preflight)
   maxAge: 90,
 })
 
