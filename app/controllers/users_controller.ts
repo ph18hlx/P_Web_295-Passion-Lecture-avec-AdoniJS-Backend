@@ -30,7 +30,9 @@ export default class UsersController {
     users.queryString({ limit, search })
 
     // Seuls les champs publics sont renvoyés
-    return response.ok(users.serialize({ fields: { pick: ['id', 'fullName', 'role', 'createdAt'] } }))
+    return response.ok(
+      users.serialize({ fields: { pick: ['id', 'fullName', 'role', 'createdAt'] } })
+    )
   }
 
   /**
