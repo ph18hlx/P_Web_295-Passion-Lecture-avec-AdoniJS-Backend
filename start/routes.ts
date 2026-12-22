@@ -10,9 +10,12 @@
 import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
 import { controllers } from '#generated/controllers'
+import AutoSwagger from 'adonis-autoswagger'
+import swagger from '#config/swagger'
 
+// Page d'accueil de l'API : indique où trouver la documentation
 router.get('/', () => {
-  return { hello: 'world' }
+  return { name: 'Passion Lecture API', docs: '/docs' }
 })
 
 // Route de test
@@ -72,3 +75,13 @@ router
       .use('*', middleware.auth())
   })
   .prefix('/api/v1')
+
+// Documentation Swagger au format YAML
+router.get('swagger', async () => {
+  return AutoSwagger.default.docs(router.toJSON(), swagger)
+})
+
+// Interface Swagger UI qui affiche le YAML de /swagger
+router.get('docs', async () => {
+  return AutoSwagger.default.ui('/swagger', swagger)
+})
