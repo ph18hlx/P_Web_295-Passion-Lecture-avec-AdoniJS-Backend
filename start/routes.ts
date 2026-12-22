@@ -53,6 +53,12 @@ router
     // Réservées aux membres connectés (vue détail d'un livre)
     router.resource('books.comments', controllers.Comments).apiOnly().use('*', middleware.auth())
 
+    // Catégories : lecture publique, gestion réservée à l'admin (vérifiée par CategoryPolicy)
+    router
+      .resource('categories', controllers.Categories)
+      .apiOnly()
+      .use(['store', 'update', 'destroy'], middleware.auth())
+
     router.resource('authors', controllers.Authors).only(['index', 'show'])
     router.resource('authors.books', controllers.Books).only(['index'])
   })
