@@ -3,8 +3,7 @@ import { AuthorFactory } from '#database/factories/author_factory'
 
 export default class AuthorSeeder extends BaseSeeder {
   /**
-   * Données de démonstration (compte mona@passion-lecture.ch / password123) :
-   * ce seeder ne s'exécute JAMAIS en production (sécurité P_App 183 – B2).
+   * Données de démonstration : ce seeder ne s'exécute JAMAIS en production.
    */
   static environment = ['development', 'test']
 

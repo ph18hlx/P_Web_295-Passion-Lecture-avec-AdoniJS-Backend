@@ -7,7 +7,7 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
 
-      // ajout des colonnes firstname et lastname
+      // Prénom et nom de l'écrivain
       table.string('firstname').notNullable()
       table.string('lastname').notNullable()
 

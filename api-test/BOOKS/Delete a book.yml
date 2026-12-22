@@ -1,0 +1,21 @@
+info:
+  name: 'Delete a book'
+  type: http
+  seq: 14
+
+http:
+  method: DELETE
+  url: '{{baseURL}}/api/v1/books/:id'
+  params:
+    - name: id
+      value: '31'
+      type: path
+  auth:
+    type: bearer
+    token: '{{token}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

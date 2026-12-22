@@ -1,0 +1,24 @@
+info:
+  name: 'Signup'
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: '{{baseURL}}/api/v1/auth/signup'
+  body:
+    type: json
+    data: |-
+      {
+        "fullName": "Nouveau Lecteur",
+        "email": "nouveau@passion-lecture.ch",
+        "password": "password123",
+        "passwordConfirmation": "password123"
+      }
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

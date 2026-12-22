@@ -3,16 +3,27 @@ import { BaseSeeder } from '@adonisjs/lucid/seeders'
 
 export default class UserSeeder extends BaseSeeder {
   /**
-   * Données de démonstration (compte mona@passion-lecture.ch / password123) :
-   * ce seeder ne s'exécute JAMAIS en production (sécurité P_App 183 – B2).
+   * Données de démonstration : ce seeder ne s'exécute JAMAIS en production
+   * (les mots de passe ci-dessous sont publics, voir le README).
    */
   static environment = ['development', 'test']
 
   async run() {
-    // Utilisateur de test pour se connecter depuis le frontend
+    // Le mot de passe est automatiquement haché grâce à withAuthFinder (modèle User)
+    // firstOrCreate : relancer le seeder ne crée pas de doublon
+    await User.firstOrCreate(
+      { email: 'admin@passion-lecture.ch' },
+      { fullName: 'Admin', password: 'admin12345', role: 'admin' }
+    )
+
+    // Utilisateurs "normaux" pour tester les droits depuis le frontend ou Bruno
     await User.firstOrCreate(
       { email: 'mona@passion-lecture.ch' },
-      { fullName: 'Mona Lit', password: 'password123' }
+      { fullName: 'Mona Lit', password: 'password123', role: 'user' }
+    )
+    await User.firstOrCreate(
+      { email: 'paul@passion-lecture.ch' },
+      { fullName: 'Paul Lecteur', password: 'password123', role: 'user' }
     )
   }
 }

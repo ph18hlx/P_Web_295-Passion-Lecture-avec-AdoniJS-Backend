@@ -7,6 +7,21 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class AuthorSchema extends BaseModel {
+  static $columns = ['createdAt', 'firstname', 'id', 'lastname', 'updatedAt'] as const
+  $columns = AuthorSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare firstname: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare lastname: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class AuthAccessTokenSchema extends BaseModel {
   static $columns = ['abilities', 'createdAt', 'expiresAt', 'hash', 'id', 'lastUsedAt', 'name', 'tokenableId', 'type', 'updatedAt'] as const
   $columns = AuthAccessTokenSchema.$columns
@@ -32,28 +47,13 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare updatedAt: DateTime | null
 }
 
-export class AuthorSchema extends BaseModel {
-  static $columns = ['createdAt', 'firstname', 'id', 'lastname', 'updatedAt'] as const
-  $columns = AuthorSchema.$columns
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime | null
-  @column()
-  declare firstname: string
-  @column({ isPrimary: true })
-  declare id: number
-  @column()
-  declare lastname: string
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-}
-
 export class BookSchema extends BaseModel {
-  static $columns = ['authorId', 'categorie', 'createdAt', 'description', 'editor', 'id', 'numberOfPage', 'title', 'updatedAt', 'urlImage', 'urlPdf', 'userId', 'year'] as const
+  static $columns = ['authorId', 'categoryId', 'createdAt', 'description', 'editor', 'id', 'numberOfPage', 'title', 'updatedAt', 'urlImage', 'urlPdf', 'userId', 'year'] as const
   $columns = BookSchema.$columns
   @column()
   declare authorId: number | null
   @column()
-  declare categorie: string
+  declare categoryId: number | null
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
   @column()
@@ -62,15 +62,15 @@ export class BookSchema extends BaseModel {
   declare editor: string
   @column({ isPrimary: true })
   declare id: number
-  @column({ columnName: 'numberOfPage' })
+  @column()
   declare numberOfPage: number
   @column()
   declare title: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
-  @column({ columnName: 'urlImage' })
+  @column()
   declare urlImage: string | null
-  @column({ columnName: 'urlPdf' })
+  @column()
   declare urlPdf: string | null
   @column()
   declare userId: number | null
@@ -78,13 +78,26 @@ export class BookSchema extends BaseModel {
   declare year: number
 }
 
+export class CategorySchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'name', 'updatedAt'] as const
+  $columns = CategorySchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class CommentSchema extends BaseModel {
-  static $columns = ['bookId', 'comments', 'createdAt', 'id', 'rating', 'updatedAt', 'userId'] as const
+  static $columns = ['bookId', 'content', 'createdAt', 'id', 'rating', 'updatedAt', 'userId'] as const
   $columns = CommentSchema.$columns
   @column()
   declare bookId: number
   @column()
-  declare comments: string | null
+  declare content: string
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
   @column({ isPrimary: true })
@@ -98,7 +111,7 @@ export class CommentSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'role', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -110,6 +123,8 @@ export class UserSchema extends BaseModel {
   declare id: number
   @column({ serializeAs: null })
   declare password: string
+  @column()
+  declare role: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 }

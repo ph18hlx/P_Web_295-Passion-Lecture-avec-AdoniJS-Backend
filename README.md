@@ -1,223 +1,181 @@
-# Passion Lecture
+# Passion Lecture – Backend (API REST)
 
-Application web de gestion et de consultation d’un catalogue de livres. Le projet est composé d’un frontend Vue.js et d’une API REST développée avec AdonisJS.
+API REST AdonisJS de **Passion Lecture**, un site pour partager sa passion pour la lecture : catalogue d'ouvrages par catégorie, ajout, modification et suppression de ses ouvrages, appréciations (note de 0 à 5) et commentaires.
 
-## Fonctionnalités
-
-- Consulter le catalogue des livres.
-- Consulter les détails d’un livre et ses commentaires.
-- Consulter les auteurs et les livres associés.
-- Se connecter et accéder aux fonctionnalités réservées aux utilisateurs authentifiés.
-- Ajouter des livres à « Mes livres » et les retirer de cette liste.
-- Créer, modifier et supprimer ses propres livres.
-- Ajouter des commentaires et des notes sur les livres.
-- Modifier ou supprimer uniquement ses propres commentaires.
-
-Les livres du catalogue sont consultables par tous. La création, la modification et la suppression de livres, la gestion de « Mes livres » et la publication de commentaires nécessitent une connexion.
+Le frontend Vue.js qui consomme cette API se trouve dans le dépôt `P_Web_295-Passion-Lecture-Frontend`.
 
 ## Technologies
 
-### Backend
-- AdonisJS
-- TypeScript
-- Lucid ORM
-- VineJS pour la validation des données
-- MariaDB
-- Docker Compose
-
-### Frontend
-- Vue.js
-- Vue Router
-- Axios
-- JavaScript
-- Vite
-
-## Organisation du projet
-
-Le dépôt contient deux projets indépendants :
-
-```text
-Passion-Lecture/
-├── P_WEB_295-Passion-lecture-backend/
-│   ├── app/
-│   ├── config/
-│   ├── database/
-│   ├── start/
-│   └── package.json
-└── P_WEB_295-Passion-lecture-frontend/
-    ├── src/
-    │   ├── components/
-    │   ├── services/
-    │   ├── stores/
-    │   └── views/
-    └── package.json
-```
-
-Les noms des dossiers peuvent varier selon la manière dont les archives ZIP ont été extraites. Il faut exécuter les commandes depuis le dossier qui contient effectivement le fichier `package.json`.
+- AdonisJS 7 (TypeScript), Lucid ORM, VineJS
+- MySQL 8.4 et phpMyAdmin (Docker Compose)
+- Authentification par jetons OAT, rôles avec Bouncer
+- Documentation Swagger (adonis-autoswagger)
+- Tests de l'API avec Bruno
 
 ## Prérequis
 
-- Node.js et npm
-- Docker Desktop (ou Docker Engine avec Docker Compose)
-- Un navigateur web
+- Node.js 24 ou plus récent et npm
+- Docker Desktop
+- Bruno (pour les tests de l'API)
 
-## Installation et démarrage
-
-Ouvrir deux terminaux : un pour le backend et un pour le frontend.
-
-### 1. Backend
-
-Se placer dans le dossier du backend, celui qui contient `package.json` :
+## Installation
 
 ```bash
-cd P_WEB_295-Passion-lecture-backend
 npm install
-cp .env.example .env      # puis remplir APP_KEY, DB_PASSWORD et DB_ROOT_PASSWORD
-docker compose up -d
+cp .env.example .env          # Windows : copy .env.example .env
+node ace generate:key         # remplit APP_KEY
+```
+
+Dans `.env`, remplir `DB_PASSWORD` et `DB_ROOT_PASSWORD` (par exemple avec `openssl rand -hex 16`). Docker Compose lit ces valeurs pour créer la base.
+
+```bash
+docker compose up -d          # MySQL (port 6034) et phpMyAdmin (http://localhost:8082)
 node ace migration:fresh --seed
 npm run dev
 ```
 
-L’API est disponible par défaut à l’adresse :
+- API : `http://localhost:3333/api/v1`
+- Documentation Swagger : `http://localhost:3333/docs`
 
-```text
-http://localhost:3333
-```
+**Attention :** `node ace migration:fresh --seed` supprime et recrée toutes les tables.
 
-**Important :** `node ace migration:fresh --seed` recrée les tables et exécute les seeders. Cette commande efface les données existantes de la base de données. À utiliser lors de la première installation ou lorsque l’on souhaite repartir d’une base réinitialisée.
+## Comptes de démonstration
 
-Docker Desktop doit être démarré avant `docker compose up -d`.
+Créés par les seeders (uniquement en développement et en test) :
 
-### 2. Frontend
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@passion-lecture.ch` | `admin12345` |
+| Utilisateur | `mona@passion-lecture.ch` | `password123` |
+| Utilisateur | `paul@passion-lecture.ch` | `password123` |
 
-Dans le deuxième terminal, se placer dans le dossier du frontend, celui qui contient `package.json` :
+## Rôles
 
-```bash
-cd P_WEB_295-Passion-lecture-frontend
-npm install
-npm run dev
-```
+| Action | Visiteur | Utilisateur | Admin |
+|---|---|---|---|
+| Liste des livres, catégories, auteurs | ✓ | ✓ | ✓ |
+| Détail d'un livre, commentaires, profils | | ✓ | ✓ |
+| Ajouter un livre, un commentaire | | ✓ | ✓ |
+| Modifier / supprimer un livre | | ceux qu'il a postés | tous |
+| Modifier / supprimer un commentaire | | les siens | tous |
+| Gérer les catégories | | | ✓ |
+| Supprimer un compte | | le sien | tous |
 
-Vite affiche l’adresse locale du frontend. Par défaut :
-
-```text
-http://localhost:5173
-```
-
-Le backend doit rester démarré pendant l’utilisation du frontend.
-
-### Attention à l’extraction des archives
-
-Si le terminal indique que `package.json` est introuvable, il est possible que l’archive ait créé un dossier supplémentaire. Entrer dans le dossier interne avant de lancer `npm install`.
-
-Par exemple :
-
-```bash
-cd "P_WEB_295-Passion-lecture-backend - Copie"
-```
-
-Faire la même vérification pour le frontend.
-
-## Compte de démonstration
-
-Le seeder crée un compte de test :
-
-| Champ | Valeur |
-|---|---|
-| Email | `mona@passion-lecture.ch` |
-| Mot de passe | `password123` |
-
-Ce compte est disponible après l’exécution de :
-
-```bash
-node ace migration:fresh --seed
-```
-
-Une route d’inscription existe côté API (`POST /api/v1/auth/signup`), mais le frontend ne contient pas de page d’inscription.
-
-## Configuration du frontend
-
-Le client Axios utilise par défaut l’URL suivante :
-
-```text
-http://localhost:3333/api/v1
-```
-
-Pour utiliser une autre adresse d’API, créer un fichier `.env` à la racine du frontend et définir :
-
-```env
-VITE_API_URL=http://localhost:3333/api/v1
-```
-
-Le token d’authentification est ajouté automatiquement aux requêtes API. La session (token et informations de l’utilisateur) est conservée dans le `localStorage`. Si le serveur répond avec une erreur `401` pour une session active, le frontend efface la session et redirige vers la page de connexion.
+Les règles sont dans `app/policies` (Bouncer). L'inscription crée toujours un compte avec le rôle `user`.
 
 ## API REST
 
-Toutes les routes de l’API sont préfixées par `/api/v1`.
+Toutes les routes sont préfixées par `/api/v1`. 🔒 = token obligatoire (`Authorization: Bearer <token>`).
 
 ### Authentification
 
 | Méthode | Route | Description |
 |---|---|---|
-| `POST` | `/api/v1/auth/login` | Connecter un utilisateur |
-| `POST` | `/api/v1/auth/signup` | Créer un compte via l’API |
+| `POST` | `/auth/signup` | Créer un compte, renvoie un token |
+| `POST` | `/auth/login` | Se connecter, renvoie un token |
+| `GET` 🔒 | `/account/profile` | Utilisateur connecté |
+| `POST` 🔒 | `/account/logout` | Supprimer le token |
 
 ### Livres
 
 | Méthode | Route | Description |
 |---|---|---|
-| `GET` | `/api/v1/books` | Lister les livres |
-| `GET` | `/api/v1/books/:id` | Consulter un livre |
-| `POST` | `/api/v1/books` | Créer un livre (authentification requise) |
-| `PUT` / `PATCH` | `/api/v1/books/:id` | Modifier un livre (authentification et propriété requises) |
-| `DELETE` | `/api/v1/books/:id` | Supprimer un livre (authentification et propriété requises) |
+| `GET` | `/books` | Liste paginée |
+| `GET` 🔒 | `/books/:id` | Détail avec catégorie, auteur, utilisateur et commentaires |
+| `POST` 🔒 | `/books` | Ajouter un livre |
+| `PUT` / `PATCH` 🔒 | `/books/:id` | Modifier (propriétaire ou admin) |
+| `DELETE` 🔒 | `/books/:id` | Supprimer (propriétaire ou admin) |
+| `GET` | `/authors/:author_id/books` | Livres d'un auteur |
 
-La liste des livres peut être filtrée par auteur avec le paramètre `author_id` lorsqu’il est fourni.
+Paramètres de `GET /books` : `page`, `limit` (max 100), `sort` (`title`, `year`, `created_at`), `order` (`asc`, `desc`), `categoryId`, `authorId`, `userId`, `search` (titre et éditeur).
 
-### Mes livres
+Exemples : les 5 derniers livres `GET /books?sort=created_at&order=desc&limit=5`, les livres d'un utilisateur `GET /books?userId=2`.
+
+Corps de `POST /books` :
+
+```json
+{
+  "title": "Le Petit Prince",
+  "categoryId": 1,
+  "numberOfPage": 96,
+  "editor": "Gallimard",
+  "year": 1943,
+  "description": "Un aviateur rencontre un petit prince venu d'une autre planète.",
+  "urlImage": "https://exemple.ch/couverture.jpg",
+  "urlPdf": "/extraits/extrait.pdf",
+  "authorFirstname": "Antoine",
+  "authorLastname": "de Saint-Exupéry"
+}
+```
+
+L'auteur est retrouvé par son prénom et son nom, ou créé s'il n'existe pas. L'extrait est un lien relatif ou une URL qui se termine par `.pdf`.
+
+### Commentaires 🔒
 
 | Méthode | Route | Description |
 |---|---|---|
-| `GET` | `/api/v1/my-books` | Consulter les livres de l’utilisateur connecté |
-| `POST` | `/api/v1/my-books` | Ajouter un livre à « Mes livres » |
-| `DELETE` | `/api/v1/my-books/:book_id` | Retirer un livre de « Mes livres » |
+| `GET` | `/books/:book_id/comments` | Commentaires d'un livre |
+| `POST` | `/books/:book_id/comments` | `{ "rating": 5, "content": "..." }` (note entière de 0 à 5) |
+| `GET` | `/books/:book_id/comments/:id` | Un commentaire |
+| `PUT` / `PATCH` | `/books/:book_id/comments/:id` | Modifier (auteur ou admin) |
+| `DELETE` | `/books/:book_id/comments/:id` | Supprimer (auteur ou admin) |
 
-Ces routes nécessitent une authentification.
+### Catégories
+
+| Méthode | Route | Description |
+|---|---|---|
+| `GET` | `/categories` | Liste (`?search=`) |
+| `GET` | `/categories/:id` | Une catégorie |
+| `POST` / `PUT` / `DELETE` 🔒 | `/categories[/:id]` | Gestion (admin) |
 
 ### Auteurs
 
 | Méthode | Route | Description |
 |---|---|---|
-| `GET` | `/api/v1/authors` | Lister les auteurs |
-| `GET` | `/api/v1/authors/:id` | Consulter un auteur |
-| `GET` | `/api/v1/authors/:author_id/books` | Lister les livres d’un auteur |
+| `GET` | `/authors` | Liste (`?search=`) |
+| `GET` | `/authors/:id` | Un auteur |
 
-### Commentaires
-
-Les commentaires sont imbriqués sous les livres.
+### Utilisateurs 🔒
 
 | Méthode | Route | Description |
 |---|---|---|
-| `GET` | `/api/v1/books/:book_id/comments` | Lister les commentaires d’un livre |
-| `POST` | `/api/v1/books/:book_id/comments` | Ajouter un commentaire (authentification requise) |
-| `GET` | `/api/v1/books/:book_id/comments/:id` | Consulter un commentaire |
-| `PUT` / `PATCH` | `/api/v1/books/:book_id/comments/:id` | Modifier son commentaire |
-| `DELETE` | `/api/v1/books/:book_id/comments/:id` | Supprimer son commentaire |
+| `GET` | `/users` | Liste paginée (`page`, `limit`, `search`) |
+| `GET` | `/users/:id` | Pseudo, date d'entrée, nombre d'ouvrages et de commentaires, ses ouvrages |
+| `DELETE` | `/users/:id` | Supprimer son compte (admin : tous) |
 
-Seul l’auteur d’un commentaire peut le modifier ou le supprimer. Une tentative d’accès à un commentaire à travers un livre auquel il n’appartient pas renvoie une erreur `404`; une tentative de modification ou suppression par un autre utilisateur est refusée (`403`).
+L'email et le mot de passe ne sont jamais renvoyés par ces routes.
 
-## Relations et règles de gestion
+### Codes HTTP
 
-- Un livre est associé à un auteur.
-- Un livre créé par un utilisateur est automatiquement ajouté à ses « Mes livres ».
-- Un livre ne peut être modifié que par l’utilisateur qui le possède dans « Mes livres ».
-- Un commentaire est associé à un livre et à l’utilisateur qui l’a publié.
-- Les notes peuvent aller de 0 à 5. La valeur 0 correspond notamment à « Pas terminé » dans le formulaire.
-- Les commentaires peuvent contenir un texte plus long que la limite initiale de 255 caractères.
+| Code | Cas |
+|---|---|
+| 200 / 201 / 204 | Lecture ou modification / création / suppression réussie |
+| 400 | Email ou mot de passe incorrect |
+| 401 | Token absent, invalide ou expiré |
+| 403 | Pas le droit (pas propriétaire, pas admin) |
+| 404 | Ressource introuvable |
+| 422 | Données invalides (détail par champ dans `errors`) |
 
-## Validation et gestion des erreurs
+## Base de données
 
-Les données envoyées à l’API sont validées côté serveur. Le frontend affiche les erreurs de validation retournées par l’API et utilise des messages lisibles pour les erreurs courantes (notamment `401`, `403` et `422`).
+| Table | Contenu |
+|---|---|
+| `users` | Pseudo, email, mot de passe haché, rôle, date d'entrée |
+| `auth_access_tokens` | Jetons OAT |
+| `categories` | Catégories (nom unique) |
+| `authors` | Écrivains |
+| `books` | Ouvrages (`category_id`, `author_id`, `user_id` = celui qui a posté le livre) |
+| `comments` | Appréciation (0 à 5) et commentaire (`book_id`, `user_id`) |
+
+## Tests avec Bruno
+
+Ouvrir le dossier `api-test` dans Bruno et choisir l'environnement **localhost**.
+
+1. Lancer `node ace migration:fresh --seed` (les ids des requêtes correspondent à ces données).
+2. Exécuter `AUTH > Login`, `Login user 2` et `Login admin`, puis copier chaque `data.token` dans les variables `token`, `token2` et `tokenAdmin` de l'environnement.
+3. Exécuter les dossiers `BOOKS`, `COMMENTS`, `CATEGORIES`, `AUTHORS` et `USERS`.
+
+Chaque dossier teste les cas normaux et les erreurs (401, 403, 404, 422).
 
 ## Sécurité : pipeline CI/CD
 
@@ -237,16 +195,3 @@ Les données envoyées à l’API sont validées côté serveur. Le frontend aff
 Les résultats sont visibles dans l'onglet **Security > Code scanning**. Les faux positifs sont fermés dans GitHub avec leur justification (voir le rapport du projet).
 
 Pour que le pipeline bloque vraiment une fusion : Settings > Branches > règle sur `main` > « Require status checks to pass » et cocher les jobs du workflow Security et CodeQL.
-
-## Remarques connues
-
-- Le frontend ne propose pas de page d’inscription, même si la route d’inscription est disponible côté API.
-- Le projet frontend contient encore des éléments liés à `json-server` et `db.json`, qui ne sont plus utilisés par le fonctionnement connecté à l’API.
-- La commande `npm run typecheck` a signalé dans l’historique du projet deux erreurs préexistantes : des paramètres inutilisés dans des contrôleurs vides et l’option `allowPublicKeyRetrieval` dans `config/database.ts`. Elles ne correspondent pas à une fonctionnalité de l’application.
-
-## Pistes d’amélioration
-
-- Ajouter une page d’inscription dans le frontend.
-- Supprimer les fichiers et dépendances `json-server` devenus inutiles.
-- Compléter les fonctionnalités de gestion des auteurs si un CRUD complet est nécessaire.
-- Ajouter des tests automatisés pour les routes, les validations et les règles de propriété.

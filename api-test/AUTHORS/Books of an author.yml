@@ -1,0 +1,19 @@
+info:
+  name: 'Books of an author'
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: '{{baseURL}}/api/v1/authors/:author_id/books'
+  params:
+    - name: author_id
+      value: '1'
+      type: path
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

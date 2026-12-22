@@ -18,6 +18,10 @@ const dbConfig = defineConfig({
         user: env.get('DB_USER'),
         password: env.get('DB_PASSWORD'),
         database: env.get('DB_DATABASE'),
+        // MySQL 8.4 utilise l'authentification caching_sha2_password : sans connexion SSL,
+        // mysql2 doit pouvoir demander la clé publique du serveur, sinon la connexion échoue.
+        // L'option existe bien dans mysql2 mais pas encore dans les types de Lucid.
+        // @ts-expect-error option mysql2 absente des types de Lucid
         allowPublicKeyRetrieval: true,
       },
       migrations: {

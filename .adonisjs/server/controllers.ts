@@ -4,10 +4,12 @@
  */
 
 export const controllers = {
+  AccessTokens: () => import('#controllers/access_tokens_controller'),
   Authors: () => import('#controllers/authors_controller'),
   Books: () => import('#controllers/books_controller'),
+  Categories: () => import('#controllers/categories_controller'),
+  Comments: () => import('#controllers/comments_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
-  AccessTokens: () => import('#controllers/access_tokens_controller'),
-  Comments: () => import('#controllers/comments_controller'),
+  Users: () => import('#controllers/users_controller'),
 }

@@ -1,0 +1,27 @@
+info:
+  name: 'Update a book - other user - 403'
+  type: http
+  seq: 13
+
+http:
+  method: PUT
+  url: '{{baseURL}}/api/v1/books/:id'
+  params:
+    - name: id
+      value: '31'
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Piratage"
+      }
+  auth:
+    type: bearer
+    token: '{{token2}}'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
