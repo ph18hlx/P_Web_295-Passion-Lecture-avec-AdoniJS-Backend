@@ -59,7 +59,9 @@ router
       .apiOnly()
       .use(['store', 'update', 'destroy'], middleware.auth())
 
+    // Auteurs : lecture seule et publique
     router.resource('authors', controllers.Authors).only(['index', 'show'])
+    // Routes imbriquées : livres d'un auteur (/authors/:author_id/books)
     router.resource('authors.books', controllers.Books).only(['index'])
   })
   .prefix('/api/v1')
