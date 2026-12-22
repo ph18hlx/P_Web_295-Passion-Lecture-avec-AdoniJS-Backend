@@ -1,6 +1,7 @@
 import { BaseSchema } from '@adonisjs/lucid/schema'
 
 export default class extends BaseSchema {
+  // Table créée par le kit starter api : elle stocke les jetons OAT (hachés) des utilisateurs
   protected tableName = 'auth_access_tokens'
 
   async up() {
@@ -12,7 +13,7 @@ export default class extends BaseSchema {
         .unsigned()
         .references('id')
         .inTable('users')
-        .onDelete('CASCADE')
+        .onDelete('CASCADE') // si l'utilisateur est supprimé, ses jetons le sont aussi
 
       table.string('type').notNullable()
       table.string('name').nullable()
