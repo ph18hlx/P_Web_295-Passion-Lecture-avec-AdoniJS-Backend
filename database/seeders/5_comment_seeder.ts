@@ -5,8 +5,7 @@ import { BaseSeeder } from '@adonisjs/lucid/seeders'
 
 export default class CommentSeeder extends BaseSeeder {
   /**
-   * Données de démonstration (compte mona@passion-lecture.ch / password123) :
-   * ce seeder ne s'exécute JAMAIS en production (sécurité P_App 183 – B2).
+   * Données de démonstration : ce seeder ne s'exécute JAMAIS en production.
    */
   static environment = ['development', 'test']
 
@@ -14,10 +13,11 @@ export default class CommentSeeder extends BaseSeeder {
     const books = await Book.all()
     const users = await User.all()
 
+    // Choisit un élément au hasard dans une liste
     const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
 
-    // Crée 20 commentaires répartis sur les livres
-    for (let i = 0; i < 20; i++) {
+    // Crée 60 commentaires (avec une appréciation) répartis sur les livres
+    for (let i = 0; i < 60; i++) {
       await CommentFactory.merge({
         bookId: pick(books).id,
         userId: pick(users).id,
