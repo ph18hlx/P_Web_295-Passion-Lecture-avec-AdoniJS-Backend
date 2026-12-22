@@ -13,14 +13,12 @@ export default class CommentSeeder extends BaseSeeder {
     const books = await Book.all()
     const users = await User.all()
 
-    // Choisit un élément au hasard dans une liste
-    const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
-
-    // Crée 60 commentaires (avec une appréciation) répartis sur les livres
+    // Crée 60 commentaires (avec une appréciation) : 2 par livre, écrits à tour de rôle
+    // par les utilisateurs (pas de Math.random(), voir 4_book_seeder)
     for (let i = 0; i < 60; i++) {
       await CommentFactory.merge({
-        bookId: pick(books).id,
-        userId: pick(users).id,
+        bookId: books[i % books.length].id,
+        userId: users[i % users.length].id,
       }).create()
     }
   }

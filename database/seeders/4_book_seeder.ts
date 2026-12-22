@@ -17,15 +17,14 @@ export default class BookSeeder extends BaseSeeder {
     const authors = await Author.all()
     const users = await User.all()
 
-    // Choisit un élément au hasard dans une liste
-    const pick = <T>(list: T[]) => list[Math.floor(Math.random() * list.length)]
-
-    // Crée 30 livres : chacun a une catégorie, un auteur et l'utilisateur qui l'a posté
+    // Crée 30 livres : chacun a une catégorie, un auteur et l'utilisateur qui l'a posté.
+    // Les éléments sont répartis à tour de rôle (i % longueur) plutôt qu'au hasard :
+    // les données de test sont toujours les mêmes et CodeQL ne signale pas de Math.random()
     for (let i = 0; i < 30; i++) {
       await BookFactory.merge({
-        categoryId: pick(categories).id,
-        authorId: pick(authors).id,
-        userId: pick(users).id,
+        categoryId: categories[i % categories.length].id,
+        authorId: authors[i % authors.length].id,
+        userId: users[i % users.length].id,
       }).create()
     }
   }
